@@ -1,3 +1,5 @@
+{{ config(materialized='view') }}
+
 with cte as (
     select 
     started_at,
@@ -8,15 +10,7 @@ with cte as (
     then 'Weekend'
     else 'Businessday'
     end as day_type,
-    case 
-    when month(started_at) in (12,1,2)
-    then 'Winter'
-    when month(started_at) in (3,4,5)
-    then 'Spring'
-    when month(started_at) in (6,7,8)
-    then 'Summer'
-    else 'Autumn'
-    end as station_of_year
+    {{function1('started_at')}} as station_of_year
 
     from {{ source('demo', 'bike') }}
 )
